@@ -54,18 +54,24 @@ This section is assuming you have git set up and downloaded. Please visit Step 1
 
 Open a terminal by pressing (CTRL + SHIFT + `) or clicking it from the top bar.
 
-Run these commands
+Run these commands one by one to create a new git project:
 
+Create A New Git Repository/Project:
 ```sh
-# initialize the git repository
 git init
-# track all of your current files
+```
+Add all your files in your folder to the git project. This will let git track
+any changes you make to your files:
+```sh
 git add .
-# commit all the changes you have made so far
+```
+A commit is a version of your code, like a save point.
+You can create your first commit/save point here with a message:
+```sh
 git commit -m "Initial Files and Project Structure"
 ```
 
-Now you can update your git repository by running `git add .` and `git commit -m "message"` as you need. **Make sure you run the git add command before committing, you need to add your changes before you list them down!** Adding a remote, alongside more complicated git commands will be covered in the later steps.
+Now you can update your git repository by running `git add .` to add any new files/changes you make to the project, and `git commit -m "message"` to create a new commit/save point. **Make sure you run the git add command before committing, you need to add your changes before you list them down!** Adding a remote, alongside more complicated git commands will be covered in the later steps.
 
 Now you can proceed to add your first new file, a README! READMEs are used to provide others with some information on your topic. To create a file, use the `+` button with a page behind it (red), folders are made using the `+` button with a folder behind it (blue):
 
