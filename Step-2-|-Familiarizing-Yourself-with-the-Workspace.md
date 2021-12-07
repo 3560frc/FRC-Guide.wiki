@@ -43,11 +43,31 @@ Use the numbers from the diagram, and match them to the descriptions I provide
 
 ## Subsystems
 
-Subsystems are different "parts" of a robot. It can be considered splitting up the robot into sections that have different functions. For example, a subsystem could be the drive train as that is the part of the robot that "drives" the robot. Another subsystem could be a claw hand that is used to "grab" stuff. Each subsystem has different components (sensors, motors, etc...), and each subsystem has some purpose for the robot.
+A robot typically has many motors, sensors, and other components. To help organize these components, we split them into `Subsystems` based on their function.
+
+An example of a subsystem is a `Drive Subsystem` which might contain the drive train responsible for driving the actual robot.
+
+We might also have a `Claw Subsystem` which might contain a claw hand and other components used to grab items.
+
+Each subsystem will provide ways to interact with them from the outside. For example, the `Drive Subsystem` might have a `tankDrive(double leftSpeed, double rightSpeed)` function which will set the individual right and left drive motors to the speeds provided or a `stop()` function, which will stop the drivetrain completely. 
+
+Anyone using these two functions **do not** need to know exactly the type of motors being used, how they work, what pins they are connected to, etc. That is the beauty of subsystems, as they **hide these unnecessary details behind a simple function.**
 
 ## Commands
 
-Commands are behaviors of a robot. Just as the subsystem is a part of the robot that has some purpose, commands take these subsystems to perform an action. For example, a Spin Command might spin the robot 360 degrees. It would require the use of the drive subsystem. However, a spin and shoot command would require the use of the drive subsystem and some shooter subsystem.
+Commands are the behaviors of the robot. They use the robot's `Subsystems` to perform different actions.
+
+For example, let's suppose you wanted to create a `Spin Command` which would turn the robot 180 degrees:
+
+This command might interact with a `Drive Subsystem` that you created for the robot as it requires using motors to move the robot.
+
+------------
+
+Now, let's suppose you wanted to create a `Automatic Shoot Command` which would drive the robot to the shooting area and shoot a ball:
+
+This command might interact with a `Drive Subsystem` to drive the robot to the shooting area, then a `Shooter Subsystem` to shoot the ball.
+
+**As you can see, the `Drive Subsystem` is being used by multiple commands**. This is another reason why we create subsystems, since they allow the *same drive code* to be shared between *multiple parts* of our robot, instead of having to duplicate the same code in multiple places, which can lead to a big mess.
 
 # Adding git to your project
 This section is assuming you have git set up and downloaded. Please visit Step 1 if you are not yet at this step.
