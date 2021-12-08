@@ -1,7 +1,12 @@
-In this step, we will be creating a drive train in Java. As I mentioned in the previous step, the drive train is counted as a subsystem, so we will make a Subsystem containing the drive train!
+In this step, we will be creating our Drivetrain in Java. As I mentioned in the previous step, the is a type of Subsystem.
 
 # Boilerplate
-Boilerplate is often mentioned when talking about Java code, this is the code you need to write before your code actually starts doing something. For FRC programming, there are pretty extensive boilerplate templates. To use them, merely copy what is inside the boilerplate I paste below, changing the names as you need!
+Boilerplate is often mentioned when talking about Java code. This is the minimum code you need to for your program to become functional. To use them, merely copy what is inside the boilerplate I paste below, changing the names as you need!
+
+To create the new Drive Subsystem, create a new file called `DriveSubsystem.java` under the `subsystems` folder as shown below:
+![](https://user-images.githubusercontent.com/56562649/145144792-32af6ce7-033f-4afb-897f-8db42dfdfab7.png)
+
+Next, you want to copy paste this boilerplate code into your new Java file:
 
 ```java
 package frc.robot.subsystems;
@@ -14,6 +19,22 @@ public class DriveSubsystem extends SubsystemBase {
   }
 }
 ```
+
+Lets breakdown what this code is doing:
+```java
+package frc.robot.subsystems;
+```
+In java, our code is developed in packages. This line is simply saying that our code belongs to the `frc.robot.subsystems` package, and should be built together with other code in this package.
+
+```java
+public class DriveSubsystem extends SubsystemBase {
+```
+We are creating a class called `DriveSubsystem` that will be built on top of `SubsystemBase`. This base includes functions like `periodic()` that every subsystem must have, so we do not have to write them ourselves if we do not want to.
+
+```java
+public DriveSubsystem() {
+```
+This is our constructor. The code in this section will run when the `DriveSubsystem` is first created/constructed, so you will typically set-up your motors and other parts of the subsystem here.
 
 # Adding the motors
 The most important parts of a drive train are the motors that actually make it move! Motors themselves are just powered by a positive and negative terminal, so we need to find a way to control the output of power to these motors. By controlling this output, we can control the motor itself. For example, if I just plug a motor into a battery, without any control, it will go forward at 100% power. I don't normally want my robot to only move forward at 100%, so I might want to turn down the speed to 33% power, or even set the direction to reverse. To do this, motor controllers are added to the robot. They control the output of energy to the motor, effectively controlling the motor itself.
@@ -155,4 +176,4 @@ Here I am directly asking the Differential Drive system to move the 2 sides in a
 
 Here I am creating a function that can stop all the motors if I need it to (in case of an emergency or something).
 
-**Now that I have written all my code, I have succesfully created a drive train, in my code!**
+**Now that I have written all my code, I have successfully created a drive train, in my code!**
