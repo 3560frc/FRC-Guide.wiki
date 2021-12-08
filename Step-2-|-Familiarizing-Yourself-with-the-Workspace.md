@@ -33,13 +33,13 @@ Use the numbers from the diagram, and match them to the descriptions I provide
 │   ... (Irrelevant, for now)
 ```
 
-1. This folder is where you can put files that you want to be uploaded to the RoboRIO for any purpose (reading them in your code)
+1. This folder is where you can put any file that you want to be uploaded to the RoboRIO for any purpose (ex. reading them in your code)
 2. This folder will contain all of your code, it is the one you will be spending the majority of your time in.
 3. This folder will house [Commands](#commands)
 4. This folder will house [Subsystems](#subsystems)
-5. This file is where you can specify constants in your code. Constants are used to store values that might be changed often, but they are used in many places in your code. This is so that these values are easy to change, and don't have to be changed in multiple places in your code.
+5. Constants are simply a value/variable that we may use in many different places in our code. For example, you might store all the pins to different motors, sensors, etc in this file. This is because the pins may change multiple times as the robot design changes, and having all the pins in 1 file makes it easier to change than having to look through many different files.
 6. This is where we define the behavior of our robot, including how different buttons will interact with the robot.
-7. This folder will be where we can add extensions to our code, that will become relevant in later steps.
+7. This folder will be where we store all the libraries used in our code. This will be explained in later steps.
 
 ## Subsystems
 
