@@ -166,34 +166,42 @@ Next, we setup the 2 new `SpeedControllerGroup`s. To create a speed controller g
 
 Finally, we setup the new `DifferentialDrive`. To setup the the drive, we must pass in the two `SpeedControllerGroup`s that we just created.
 
-```java
-    public void setRight(double speed) {
-        right.set(speed);
-        drive.feed();
-    }
+### Public Functions
+Our subsystem is now constructed! As you might've noticed, many of the variables we used were labeled as `private`. This is because we **do not** want other parts of our code to have full **direct access** over our TalonSRX controllers, speeds groups, etc. Only our subsystem should handle all that.
 
-    public void setLeft(double speed) {
-        left.set(speed);
-        drive.feed();
-    }
+However, we still want other parts of our code (like our commands) to be able to control where our robot drives. This is where `public` functions come from. They allow others parts of our code to interact with our drive subsystem without having full access to the controllers and other components. This can help reduce bugs significantly since we limit how our subsystem can be interacted with.
+
+Here is the breakdown of the public functions we created:
+```java
+public void setRight(double speed) {
+    right.set(speed);
+    drive.feed();
+}
+
+public void setLeft(double speed) {
+    left.set(speed);
+    drive.feed();
+}
 ```
 
-In this set of functions I am setting the speed of each side of my drive train. If you recall, speed is some percentage of the power that goes to the motor. 1 (100%) being maximum forward, -1 (-100%) being maximum reverse. As such, this speed value will be sent to the motor controller group, I am calling `drive.feed()` to let the DifferentialDrive know that I updated some of the motors in the drive system. I then do the same thing for the left side in the `setLeft` function.
+These two public functions allow other parts of the code to set the speed of each side of the drivetrain individually. If you recall, `speed` is a percentage of the power that goes to the motor. 1 (100%) being maximum forward, -1 (-100%) being maximum reverse. In these functions, the `speed` value will be sent to the appropriate `SpeedGroupController`. I am calling `drive.feed()` to make the `DifferentialDrive` aware that I updated some of the motors in the drive system. This is required for the motor safety system that the `DifferentialDrive` has.
 
 ```java
-    public void tankDrive(double leftSpeed, double rightSpeed) {
-        drive.tankDrive(leftSpeed, rightSpeed);
-    }
+public void tankDrive(double leftSpeed, double rightSpeed) {
+    drive.tankDrive(leftSpeed, rightSpeed);
+}
 ```
 
-Here I am directly asking the Differential Drive system to move the 2 sides in a tank drive like style, allowing them to take in both speeds and control both sides. No need to update the system on this change, since it is changing itself.
+This public function allows other parts of the code to set the speed of both sides of the drivetrain at once. Inside the function, we tell the `DifferentialDrive` to operate in `tankDrive` mode (which will move both sides like a tank) and pass in the left and right speeds.
+
+Unlike the previous two functions, we are interacting with the `DifferentialDrive` rather than each individual `SpeedGroupController`. Therefore, we do not need to call `drive.feed()`, because the `DifferentialDrive` is the one updating the speed groups and is already aware of the changes.
 
 ```java
-    public void stop() {
-        drive.stopMotor();
-    }
+public void stop() {
+    drive.stopMotor();
+}
 ```
 
-Here I am creating a function that can stop all the motors if I need it to (in case of an emergency or something).
+This public function allows other parts of the code to completely stop the drive subsystem (maybe in case of an emergency). Inside the function, we tell the `DifferentialDrive` to stop, instead of each individual speed group, therefore we do not need to call `drive.feed()` as the drive is already aware of the changes.
 
-**Now that I have written all my code, I have successfully created a drive train, in my code!**
+**Now that I have written all my code, I have successfully created a drive train!**
