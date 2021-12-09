@@ -37,24 +37,30 @@ public DriveSubsystem() {
 This is our constructor. The code in this section will run when the `DriveSubsystem` is first created/constructed, so you will typically set-up your motors and other parts of the subsystem here.
 
 # Adding the motors
-The most important parts of a drive train are the motors that actually make it move! Motors themselves are just powered by a positive and negative terminal, so we need to find a way to control the output of power to these motors. By controlling this output, we can control the motor itself. For example, if I just plug a motor into a battery, without any control, it will go forward at 100% power. I don't normally want my robot to only move forward at 100%, so I might want to turn down the speed to 33% power, or even set the direction to reverse. To do this, motor controllers are added to the robot. They control the output of energy to the motor, effectively controlling the motor itself.
+The most important parts of a drivetrain are the motors that actually make it move! Motors themselves are just powered by a positive and negative terminal, so we need to find a way to control the output of power to these motors. By controlling this output, we can control the speed and direction of the motor. 
+
+For example, if I just plug a motor into a battery, without any control, it will go forward at 100% power. I don't normally want my robot to only move forward at 100%, I might want to turn down the speed to 33% power, or even set the direction to reverse. To do this, **motor controllers** are added to the robot. They control the output of energy to the motor, effectively controlling the motor itself.
 
 ## Interfacing with Motor Controllers
-Motor controllers can control the speed by taking in a percent output (remember basic math, 100% -> 1, 45% -> 0.45, -70% -> -0.7) and setting that to the motor. They are connected to the RoboRIO (computer of the robot) using a method called CAN. CAN is a network of devices, and each device is given an ID so that we can find the device in this network. The ID is typically some number, but it can change often (hint hint), so there is a *special* place we need to store the CAN ID of each motor controller.
+Motor controllers can control the speed by taking in a percent output (remember basic math, 100% -> 1, 45% -> 0.45, -70% -> -0.7) and setting that to the motor. They are connected to the RoboRIO (computer of the robot) using a method called **CAN (controller area network)**. CAN is a network of devices, and each device is given an ID so that we can find the device in this network. The ID is typically some number, but it can change often depending on how the device is wired (hint hint), so there is a *special* place we need to store the CAN ID of each motor controller.
 
 ## Installing Motor Controller Libraries
 There are often 4 motor controllers on a drive train, 2 to control the left side, 2 for the right. We will be setting up our code as such. To add CAN Motor Controllers, we need to bring them from an external source into our code. This can be done pretty easily.
+
+There will be 4 motor controllers on our drive train, 1 for each motor. The brand of controllers are **Talon SRX**. To communicate with the Talon SRX controllers, we need to download a library. This library from CTRE (the manufacturer of the Talon SRX) will contain all the code necessary to communicate with the controllers that we can use in our robot.
 
 1. Click the WPILib Button:![WPILib Button Location](https://i.imgur.com/bnZVPZ7.png)
 2. Run the command: `>WPILib: Manage Vendor Libraries`
 3. Click the option: `Install new libraries (online)`
 4. Add the URL: `https://maven.ctr-electronics.com/development/com/ctre/phoenix/frcjson/5.19.5-rc-2/frcjson-5.19.5-rc-2.json`
-5. Press Enter and it should be installed! (Allow the build to run)
+5. Press Enter and the CTRE library should be installed! (If asked, press **YES** to build the project)
 
 ## Adding into the code
 I will list the final result at the top, and explain each part of it below.
 
-File: Constants.java
+### Constants.java
+
+Open the `Constants.java` file and add the following:
 ```java
 package frc.robot;
 
@@ -67,9 +73,15 @@ public final class Constants {
 }
 ```
 
-In this code, Constants is set to be final to reduce memory waste. All values are public static such that they can be accessed anywhere within the code. Change the CAN IDs depending on whatever CAN configuration your robot may have.
+Here, we create 4 constant values to store the IDs' for each motor. Note that you might have to change the IDs' depending on how the robot is wired.
 
-File: src/main/java/frc/robot/subsystems/DriveSubsystem.java
+Each value is labeled `final` to tell Java that the ID will never change when the robot is running. This lets Java use less memory to save each ID.
+
+Each value is labeled `public static` so they can be used anywhere in our code, even outside the `Constants` class.
+
+### DriveSubsystem.java
+
+Open the `src/main/java/frc/robot/subsystems/DriveSubsystem.java` file and add the following:
 ```java
 package frc.robot.subsystems;
 
@@ -128,23 +140,33 @@ private SpeedControllerGroup left, right;
 private DifferentialDrive drive;
 ```
 
-In this sequence, I am initializing (creating) the different components that are going to be used in this subsystem. There are 4 motor controllers used to control the 4 motors on the drive train, alongside 2 speed controller groups. The groups are used to match the speed output for the motors inside them. This means that instead of setting multiple motor controllers to the same speed, we can just set the motor controller group to that speed. Finally, there is a DifferentialDrive, which is the system being used to drive the robot.
+First, we create 4 `WPI_TalonSRX` motor controllers variables, 1 for each motor. These variables will be initialized/set-up in the constructor later. 
+
+Next, we create two `SpeedControllerGroup` variables for each side of our robot. Every motor in a group will run at the same speed, so instead of setting the speed for each individual motor controller, we can just set the speed for an entire group at once! These variables will also be initialized/set-up in the constructor later.
+
+Finally, we create a `DifferentialDrive` variable. There are many drivetrain systems that you can design (DifferentialDrive, MecanumDrive, etc), and each operate in a different way. We are designing a DifferentialDrive system, so that is the variable type we use. This variable will be initialized/set-up in the constructor later as well.
 
 ```java
-    public DriveSubsystem() {
-        rightFront = new WPI_TalonSRX(Constants.rightFrontID);
-        rightBack = new WPI_TalonSRX(Constants.rightBackID);
-        leftFront = new WPI_TalonSRX(Constants.leftFrontID);
-        leftBack = new WPI_TalonSRX(Constants.leftBackID);
+public DriveSubsystem() {
+    rightFront = new WPI_TalonSRX(Constants.rightFrontID);
+    rightBack = new WPI_TalonSRX(Constants.rightBackID);
+    leftFront = new WPI_TalonSRX(Constants.leftFrontID);
+    leftBack = new WPI_TalonSRX(Constants.leftBackID);
 
-        left = new SpeedControllerGroup(leftFront, leftBack);
-        right = new SpeedControllerGroup(rightFront, rightBack);
+    left = new SpeedControllerGroup(leftFront, leftBack);
+    right = new SpeedControllerGroup(rightFront, rightBack);
 
-        drive = new DifferentialDrive(left, right);
-    }
+    drive = new DifferentialDrive(left, right);
+}
 ```
 
-In this function, I am setting the constructor for my Subsystem. If you don't know what that means, check out your online java guide on Objects. In this constructor I am creating the motor controllers by assigning a CAN ID to them. This ID was defined in the `Constants.java` file above. I am then putting these motor controllers into their respective groups. Finally I am putting them into the Differential Drive system.
+This is the constructor for our subsystem. Here, we will setup the variables that we defined above.
+
+First, we setup the 4 new `WPI_TalonSRX` motor controllers. When we create a controller, we must pass in the ID of the motor. This is where we use the ID that we defined in the `Constants.java` file from before.
+
+Next, we setup the 2 new `SpeedControllerGroup`s. To create a speed controller group, we must pass in the motor controllers that we want, so we add the `leftFront` and `leftBack` motor controllers to the **left** speed group, and the `rightFront` and `rightBack` motor controllers to the **right** speed group.
+
+Finally, we setup the new `DifferentialDrive`. To setup the the drive, we must pass in the two `SpeedControllerGroup`s that we just created.
 
 ```java
     public void setRight(double speed) {
