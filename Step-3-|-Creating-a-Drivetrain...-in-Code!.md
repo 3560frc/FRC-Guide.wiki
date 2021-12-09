@@ -205,3 +205,30 @@ public void stop() {
 This public function allows other parts of the code to completely stop the drive subsystem (maybe in case of an emergency). Inside the function, we tell the `DifferentialDrive` to stop, instead of each individual speed group, therefore we do not need to call `drive.feed()` as the drive is already aware of the changes.
 
 **Now that I have written all my code, I have successfully created a drive train!**
+
+# Review
+To help you remember the overall layout for the drive subsystem, here is a diagram that you can refer back to:
+```
+	+---------------------------------------------------------------------+                     
+	|                                                                     |                     
+	|                                                                     |                     
+	|                         Differential Drive                          |                     
+	|                                                                     |                     
+	|                                                                     |                     
+	|  +-----------------------------+   +-----------------------------+  |                     
+	|  |                             |   |                             |  |                     
+	|  |  Left SpeedGroupController  |   | Right SpeedGroupController  |  |                     
+	|  |                             |   |                             |  |                     
+	|  | +-------------------------+ |   | +-------------------------+ |  |                     
+	|  | |   leftFront TalonSRX    | |   | |   rightFront TalonSRX   | |  |                     
+	|  | |                         | |   | |                         | |  |                     
+	|  | +-------------------------+ |   | +-------------------------+ |  |                     
+	|  |                             |   |                             |  |                     
+	|  | +-------------------------+ |   | +-------------------------+ |  |                     
+	|  | |    leftBack TalonSRX    | |   | |   rightBack TalonSRX    | |  |                     
+	|  | |                         | |   | |                         | |  |                     
+	|  | +-------------------------+ |   | +-------------------------+ |  |                     
+	|  |                             |   |                             |  |                     
+	|  +-----------------------------+   +-----------------------------+  |                     
+	+---------------------------------------------------------------------+                     
+```
