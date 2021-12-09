@@ -45,8 +45,6 @@ For example, if I just plug a motor into a battery, without any control, it will
 Motor controllers can control the speed by taking in a percent output (remember basic math, 100% -> 1, 45% -> 0.45, -70% -> -0.7) and setting that to the motor. They are connected to the RoboRIO (computer of the robot) using a method called **CAN (controller area network)**. CAN is a network of devices, and each device is given an ID so that we can find the device in this network. The ID is typically some number, but it can change often depending on how the device is wired (hint hint), so there is a *special* place we need to store the CAN ID of each motor controller.
 
 ## Installing Motor Controller Libraries
-There are often 4 motor controllers on a drive train, 2 to control the left side, 2 for the right. We will be setting up our code as such. To add CAN Motor Controllers, we need to bring them from an external source into our code. This can be done pretty easily.
-
 There will be 4 motor controllers on our drive train, 1 for each motor. The brand of controllers are **Talon SRX**. To communicate with the Talon SRX controllers, we need to download a library. This library from CTRE (the manufacturer of the Talon SRX) will contain all the code necessary to communicate with the controllers that we can use in our robot.
 
 1. Click the WPILib Button:![WPILib Button Location](https://i.imgur.com/bnZVPZ7.png)
